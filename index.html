@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ask Melori — A calmer way to stay on top of life</title>
+  <meta name="description" content="Ask Melori is designed for busy parents, students, and working adults who need help staying on top of reminders, follow-through, schedules, and everyday life admin." />
+  <meta name="theme-color" content="#f6fbff" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <link rel="canonical" href="https://askmelori.ai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ask Melori" />
+  <meta property="og:title" content="Ask Melori — A calmer way to stay on top of life" />
+  <meta property="og:description" content="A calmer assistant for busy parents, students, and working adults managing reminders, schedules, and life admin." />
+  <meta property="og:url" content="https://askmelori.ai/" />
+  <meta property="og:image" content="https://askmelori.ai/melori-mark.svg" />
+  <meta property="og:image:alt" content="Ask Melori logo and wordmark" />
+  <link rel="icon" type="image/svg+xml" href="melori-mark.svg" />
+  <link rel="apple-touch-icon" href="melori-mark.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ask Melori — A calmer way to stay on top of life" />
+  <meta name="twitter:description" content="A calmer assistant for busy parents, students, and working adults managing reminders, schedules, and life admin." />
+  <meta name="twitter:image" content="https://askmelori.ai/melori-mark.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Ask Melori",
+      "url": "https://askmelori.ai/",
+      "logo": "https://askmelori.ai/melori-mark.svg",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Kribu",
+        "url": "https://kribu.io/"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Ask Melori",
+      "url": "https://askmelori.ai/",
+      "description": "A calmer assistant for busy parents, students, and working adults managing reminders, schedules, and life admin."
+    }
+  </script>
+  <style>
+    :root{
+      --bg:#f5fbff;
+      --ink:#102235;
+      --muted:#64798e;
+      --line:rgba(39,88,132,.12);
+      --panel:rgba(255,255,255,.82);
+      --accent:#59c4ff;
+      --accent-strong:#37aef0;
+      --accent2:#d8f0ff;
+      --accent3:#a8e0ff;
+      --glow:rgba(89,196,255,.18);
+      --shadow:0 26px 70px rgba(45,98,145,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      position:relative;
+      margin:0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(89,196,255,.28), transparent 14%),
+        radial-gradient(circle at 82% 10%, rgba(168,224,255,.45), transparent 16%),
+        radial-gradient(circle at 76% 34%, rgba(89,196,255,.18), transparent 12%),
+        radial-gradient(circle at 22% 62%, rgba(216,240,255,.92), transparent 18%),
+        radial-gradient(circle at 88% 78%, rgba(89,196,255,.16), transparent 14%),
+        radial-gradient(circle at top left, rgba(168,224,255,.36), transparent 22%),
+        radial-gradient(circle at top right, rgba(216,240,255,.9), transparent 30%),
+        radial-gradient(circle at 50% 0%, rgba(89,196,255,.08), transparent 35%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      color:var(--ink);
+      font:16px/1.65 "Avenir Next","Segoe UI",Inter,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      border-radius:50%;
+      filter:blur(8px);
+      pointer-events:none;
+      z-index:0;
+    }
+    body::before{
+      top:-120px;
+      right:-100px;
+      width:360px;
+      height:360px;
+      background:radial-gradient(circle, rgba(89,196,255,.42) 0%, rgba(89,196,255,.18) 38%, transparent 72%);
+    }
+    body::after{
+      top:320px;
+      left:-120px;
+      width:300px;
+      height:300px;
+      background:radial-gradient(circle, rgba(168,224,255,.72) 0%, rgba(168,224,255,.28) 42%, transparent 74%);
+    }
+    a{color:inherit}
+    .shell{
+      position:relative;
+      z-index:1;
+      max-width:1120px;
+      margin:0 auto;
+      padding:28px 22px 70px;
+    }
+    .shell::before,
+    .shell::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:0;
+    }
+    .shell::before{
+      top:90px;
+      left:-90px;
+      width:210px;
+      height:210px;
+      background:radial-gradient(circle, rgba(89,196,255,.22) 0%, rgba(89,196,255,.10) 42%, transparent 74%);
+    }
+    .shell::after{
+      top:760px;
+      right:-70px;
+      width:240px;
+      height:240px;
+      background:radial-gradient(circle, rgba(168,224,255,.6) 0%, rgba(168,224,255,.18) 46%, transparent 76%);
+    }
+    .nav,.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .nav{align-items:center;margin-bottom:26px}
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+    }
+    .brand-mark{
+      width:50px;
+      height:50px;
+      border-radius:16px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.08)),
+        linear-gradient(135deg, #7fd7ff, #43b4f5);
+      color:#f8fcff;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      letter-spacing:.02em;
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow:var(--shadow);
+    }
+    .brand-copy strong{display:block;font:700 17px/1.1 "Avenir Next","Segoe UI",sans-serif}
+    .brand-copy span{
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .links{display:flex;gap:10px;flex-wrap:wrap}
+    .links a,.btn{
+      text-decoration:none;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 16px;
+      background:rgba(255,255,255,.76);
+      backdrop-filter:blur(18px);
+      transition:.2s ease;
+    }
+    .links a:hover,.btn:hover{
+      transform:translateY(-1px);
+      border-color:rgba(89,196,255,.34);
+      background:#fff;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent-strong));
+      border-color:rgba(55,174,240,.34);
+      color:#082033;
+    }
+    .btn-primary:hover{
+      background:linear-gradient(135deg, #6ed0ff, #2fa8ec);
+      border-color:#2fa8ec;
+    }
+    .hero{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.82)),
+        linear-gradient(135deg, rgba(89,196,255,.10), rgba(168,224,255,.10));
+      border:1px solid var(--line);
+      border-radius:34px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      padding:44px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-80px;
+      bottom:-80px;
+      width:260px;
+      height:260px;
+      background:radial-gradient(circle, rgba(89,196,255,.30), rgba(89,196,255,.10) 42%, transparent 72%);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      left:-90px;
+      top:-70px;
+      width:220px;
+      height:220px;
+      background:radial-gradient(circle, rgba(168,224,255,.58), rgba(168,224,255,.18) 44%, transparent 74%);
+      border-radius:50%;
+      pointer-events:none;
+    }
+    .eyebrow{
+      color:var(--accent);
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:12px;
+      font-weight:700;
+    }
+    h1,h2,h3{
+      font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+      font-weight:700;
+      letter-spacing:-.02em;
+      margin:0;
+    }
+    h1{
+      font-size:clamp(40px, 7vw, 78px);
+      line-height:.95;
+      margin-top:12px;
+      max-width:12ch;
+    }
+    .lead{
+      font-size:clamp(18px, 2.2vw, 22px);
+      color:#355067;
+      max-width:40rem;
+      margin-top:18px;
+    }
+    .coming-soon{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-top:18px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      border:1px solid rgba(89,196,255,.22);
+      color:#4f667d;
+      backdrop-filter:blur(14px);
+      font-size:14px;
+    }
+    .coming-soon strong{color:var(--accent)}
+    .button-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .section{
+      margin-top:18px;
+      padding:28px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      position:relative;
+      overflow:hidden;
+    }
+    .section::before{
+      content:"";
+      position:absolute;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(89,196,255,.16), rgba(89,196,255,.06) 40%, transparent 74%);
+      top:-90px;
+      right:-70px;
+      pointer-events:none;
+    }
+    .section::after{
+      content:"";
+      position:absolute;
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(216,240,255,.88), rgba(216,240,255,.28) 44%, transparent 76%);
+      bottom:-80px;
+      left:-50px;
+      pointer-events:none;
+    }
+    .section h2{font-size:32px;margin-bottom:10px}
+    .section-intro{color:var(--muted);max-width:48rem;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{
+      padding:22px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.76)),
+        linear-gradient(135deg, rgba(89,196,255,.05), rgba(168,224,255,.05));
+      backdrop-filter:blur(16px);
+    }
+    .tag{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(89,196,255,.12);
+      color:var(--accent);
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:12px;
+    }
+    .card h3{font-size:24px;margin-bottom:8px}
+    .card p{margin:0;color:#4f6379}
+    .quote{
+      border-left:4px solid var(--accent3);
+      padding-left:16px;
+      color:#24374a;
+      font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+      font-size:22px;
+    }
+    .footer{
+      padding:20px 4px 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .footer a{color:var(--muted);text-decoration:none}
+    .footer a:hover{text-decoration:underline}
+    @media (max-width:900px){
+      .hero{padding:30px}
+      .grid{grid-template-columns:1fr}
+      .nav{align-items:flex-start;flex-direction:column}
+      h1{font-size:clamp(34px,10vw,52px);line-height:1.02}
+      .lead{font-size:18px}
+      .section{padding:24px}
+      .section h2{font-size:28px}
+    }
+    @media (max-width:640px){
+      .shell{padding:20px 16px 52px}
+      .hero{padding:24px;border-radius:28px}
+      .section,.card{border-radius:22px}
+      .section{padding:20px}
+      h1{font-size:clamp(28px,11vw,40px);line-height:1.04;max-width:11ch}
+      .lead{font-size:16px}
+      .button-row{gap:10px}
+      .links{width:100%}
+      .links a,.btn{padding:9px 14px}
+      .coming-soon{font-size:13px;padding:9px 12px}
+      .section h2{font-size:25px}
+      .quote{font-size:19px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="nav">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">M</div>
+        <div class="brand-copy">
+          <strong>Ask Melori</strong>
+          <span>Coming soon</span>
+        </div>
+      </a>
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#why">Why now</a>
+        <a href="mailto:hello@kribu.io?subject=Ask%20Melori">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Ask Melori</div>
+        <h1>A calmer way to stay on top of life.</h1>
+        <div class="coming-soon"><strong>Coming soon</strong> Ask Melori is currently in development.</div>
+        <p class="lead">
+          Ask Melori is being built for busy parents, busy students, and busy working adults who need help staying on top of reminders,
+          follow-through, schedules, and everyday life admin in a way that feels calm, personal, and light.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="mailto:hello@kribu.io?subject=Ask%20Melori%20Interest">Express interest</a>
+          <a class="btn" href="https://kribu.io/" target="_blank" rel="noreferrer">Visit Kribu</a>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <h2>What Ask Melori is about</h2>
+        <p class="section-intro">
+          Most people do not need another app asking for more input. They need help keeping life moving when reminders, follow-ups, schedules, obligations, and coordination start to pile up.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="tag">Support</div>
+            <h3>Follow-through</h3>
+            <p>Help with the invisible work of remembering what needs to happen next and making sure it actually gets done.</p>
+          </article>
+          <article class="card">
+            <div class="tag">Coordination</div>
+            <h3>Life admin</h3>
+            <p>Support for reminders, scheduling, household logistics, and the scattered tasks that quietly create stress.</p>
+          </article>
+          <article class="card">
+            <div class="tag">Experience</div>
+            <h3>Calm, not noisy</h3>
+            <p>Built to feel supportive and lightweight, not like another dashboard, another inbox, or another system to manage.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What Melori helps carry</h2>
+        <p class="section-intro">
+          Ask Melori is designed for the quiet overhead that accumulates in everyday life. Not just what needs remembering, but what needs follow-through, context, and a calmer next step.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="tag">Everyday life</div>
+            <h3>Reminders that do not disappear</h3>
+            <p>Help keeping important details, obligations, and loose ends visible without forcing people to build a system around them.</p>
+          </article>
+          <article class="card">
+            <div class="tag">Follow-through</div>
+            <h3>The next step, not just the note</h3>
+            <p>Support for what happens after something enters your life: the reply, the decision, the planning, the check-in, or the preparation that still needs to happen.</p>
+          </article>
+          <article class="card">
+            <div class="tag">Calm</div>
+            <h3>Less mental clutter</h3>
+            <p>Built to reduce the background stress of carrying too many open loops at once, while staying gentle, private, and easy to live with.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="why">
+        <h2>Why this matters now</h2>
+        <p class="quote">
+          The real burden in everyday life is often not one big task. It is the constant coordination overhead of carrying too many little things across time.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Who it is for</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="tag">Adults</div>
+            <h3>Busy working people</h3>
+            <p>People balancing work, appointments, errands, messages, and the constant follow-through that spills across the rest of the day.</p>
+          </article>
+          <article class="card">
+            <div class="tag">Parents</div>
+            <h3>Busy parents and households</h3>
+            <p>Parents keeping track of school deadlines, forms, appointments, lunches, pickups, activities, and everything else that makes family life easy to drop.</p>
+          </article>
+          <article class="card">
+            <div class="tag">Students</div>
+            <h3>Busy college students</h3>
+            <p>Students managing classes, deadlines, logistics, communication, and life admin without wanting yet another rigid productivity system.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Be first to hear when Ask Melori is ready</h2>
+        <p class="section-intro">
+          Ask Melori is being built for people who want more continuity, less mental clutter, and a calmer way to stay on top of real life when too many things are competing for attention at once.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="mailto:hello@kribu.io?subject=Ask%20Melori%20Interest">Express interest</a>
+          <a class="btn" href="mailto:hello@kribu.io?subject=Ask%20Melori%20Questions">Ask a question</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="y"></span> Ask Melori. All rights reserved.</span>
+      <span><a href="mailto:hello@kribu.io?subject=Ask%20Melori">Contact</a></span>
+    </footer>
+  </div>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
